@@ -1,6 +1,6 @@
 # k-workflow-runner
 
-K0945 · 并发作业调度 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0945 · 并发作业调度 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 并发作业调度器，在最大并发配额内派发就绪作业，并在 fail_fast 激活且已有失败作业时立即停止新派发并取消待运行任务。
 
@@ -11,7 +11,7 @@ K0945 · 并发作业调度 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import workflow_runner;`：
 
 ```sh
-k add kense-labs/k-workflow-runner --version "^0.1.0"
+k add kense-labs/k-workflow-runner --version "^0.1.1"
 k lock
 k audit
 ```
