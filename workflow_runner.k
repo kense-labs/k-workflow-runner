@@ -1,7 +1,7 @@
 namespace workflow_runner;
 
 import std;
-import .internal.core;
+import .internal.workflow_runner_core;
 
 struct ScheduleOut {
     ok:         bool = false,
@@ -24,6 +24,6 @@ fn schedule_jobs(ready: i64, running: i64, failed: i64, max_parallel: i64, fail_
         return ScheduleOut { ok: true, rc: 0, dispatched: 0, cancelled: ready };
     }
     let slots = max_parallel - running;
-    let disp = core::min_i64(ready, slots);
+    let disp = workflow_runner_core::min_i64(ready, slots);
     return ScheduleOut { ok: true, rc: 0, dispatched: disp, cancelled: 0 };
 }
