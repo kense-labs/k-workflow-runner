@@ -11,5 +11,6 @@ fn main() {
     let bad = workflow_runner::schedule_jobs(1, 4, 0, 3, false);
     assert(!bad.ok && bad.rc == 1);
     assert(workflow_runner::runner_diagnostic(bad.rc) == "invalid_runner_state");
+    assert(workflow_runner::runner_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
