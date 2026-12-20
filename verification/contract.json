@@ -1,0 +1,8 @@
+{
+  "scope": "并发作业调度器，在最大并发配额内派发就绪作业，并在 fail_fast 激活且已有失败作业时立即停止新派发并取消待运行任务。",
+  "domain": "就绪数、运行中数、失败数、最大并发数与 fail_fast 开关共 32 组调度决策。",
+  "mutant": [
+    "    if fail_fast && failed > 0 {",
+    "    if false && fail_fast && failed > 0 {"
+  ]
+}
