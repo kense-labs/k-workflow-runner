@@ -10,13 +10,13 @@ struct ScheduleOut {
     cancelled:  i64  = 0,
 }
 
-fn runner_diagnostic(rc: i64) -> const u8[:] {
+inline fn runner_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_runner_state"; }
     return "unknown_error";
 }
 
-fn schedule_jobs(ready: i64, running: i64, failed: i64, max_parallel: i64, fail_fast: bool) -> ScheduleOut {
+inline fn schedule_jobs(ready: i64, running: i64, failed: i64, max_parallel: i64, fail_fast: bool) -> ScheduleOut {
     if ready < 0 || running < 0 || failed < 0 || max_parallel <= 0 || running > max_parallel {
         return ScheduleOut { ok: false, rc: 1, .. };
     }
